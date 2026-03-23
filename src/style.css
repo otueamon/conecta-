@@ -1,0 +1,884 @@
+/* ================================================
+   CONECTA+ — Hoja de estilos principal
+   ================================================
+   Estructura del archivo:
+   1. Variables (colores, fuentes, espaciados)
+   2. Reset y estilos base
+   3. Utilidades (contenedor, botones)
+   4. Header / Navegación
+   5. Hero
+   6. Servicios
+   7. Accesibilidad
+   8. Contacto
+   9. Footer
+  10. Animaciones
+  11. Responsive (móvil)
+   ================================================ */
+
+/* =============================================
+   1. VARIABLES CSS
+   Aquí definimos todos los colores, fuentes y
+   tamaños que usaremos en toda la página.
+   Si quieres cambiar un color, solo modifícalo aquí.
+   ============================================= */
+:root {
+  /* — Colores principales — */
+  --color-primary: #1565c0;
+  /* Azul fuerte */
+  --color-primary-dark: #0d47a1;
+  /* Azul más oscuro (hover) */
+  --color-primary-light: #e8f0fe;
+  /* Azul muy claro (fondos) */
+
+  /* — Colores de acento — */
+  --color-green: #2ecc71;
+  /* Verde brillante */
+  --color-green-light: #e8f5e9;
+  --color-teal: #1abc9c;
+  /* Turquesa */
+  --color-teal-light: #e0f2f1;
+  --color-orange: #f1c40f;
+  /* Amarillo/Naranja */
+  --color-purple: #9b59b6;
+  /* Morado */
+  --color-dark-blue: #090e18;
+  /* Casi negro */
+
+  /* — Neutros — */
+  --color-white: #ffffff;
+  --color-bg: #f8fbff;
+  /* Fondo muy claro azulado */
+  --color-bg-alt: #edf1f7;
+  --color-bg-beige: #fffdf2;
+  /* Fondo beige claro para accesibilidad */
+  --color-text: #05162a;
+  /* Texto muy oscuro */
+  --color-text-light: #526173;
+  /* Texto secundario */
+  --color-border: #e6ecf3;
+  /* Bordes muy modernos */
+
+  /* — Tipografía — */
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* — Espaciados — */
+  --spacing-xs: 0.5rem;
+  /* 8px */
+  --spacing-sm: 1rem;
+  /* 16px */
+  --spacing-md: 1.5rem;
+  /* 24px */
+  --spacing-lg: 2.5rem;
+  /* 40px */
+  --spacing-xl: 4rem;
+  /* 64px */
+
+  /* — Bordes redondeados — */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 50%;
+  /* Círculo */
+
+  /* — Sombras — */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+
+  /* — Transiciones — */
+  --transition: 0.3s ease;
+}
+
+/* =============================================
+   2. RESET Y ESTILOS BASE
+   Eliminamos márgenes por defecto del navegador
+   y establecemos la tipografía base.
+   ============================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* El padding no agranda los elementos */
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Scroll suave al hacer click en links */
+  scroll-padding-top: 80px;
+  /* Espacio para el header fijo */
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-white);
+  overflow-x: hidden;
+  /* Evita scroll horizontal */
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* =============================================
+   3. UTILIDADES
+   Clases reutilizables en toda la página.
+   ============================================= */
+
+/* — Contenedor centrado — */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  /* Ancho máximo del contenido */
+  margin: 0 auto;
+  /* Centra horizontalmente */
+  padding: 0 var(--spacing-md);
+}
+
+/* — Títulos de sección — */
+.section__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text);
+  position: relative;
+}
+
+/* Línea decorativa debajo del título */
+.section__title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--color-primary);
+  margin: 12px auto 0;
+  border-radius: 2px;
+}
+
+.section__title--left {
+  text-align: left;
+  font-size: 2.2rem;
+  margin-bottom: var(--spacing-sm);
+}
+
+.section__title--left::after {
+  margin: 12px 0 20px;
+  width: 40px;
+}
+
+/* — Botones — */
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+}
+
+/* Botón principal (azul) */
+.btn--primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Botón verde (para el formulario Enviar) */
+.btn--green {
+  background: #2e7d32;
+  color: var(--color-white);
+}
+
+.btn--green:hover {
+  background: #1b5e20;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Botón de ancho completo */
+.btn--full {
+  width: 100%;
+}
+
+/* =============================================
+   4. HEADER / NAVEGACIÓN
+   Barra superior fija con logo y links.
+   ============================================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  z-index: 1000;
+  /* Siempre encima de todo */
+  transition: box-shadow var(--transition);
+}
+
+/* Cuando el usuario hace scroll, agregamos sombra (via JS) */
+.header--scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+/* Logo */
+.header__logo {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text);
+}
+
+.logo-plus {
+  color: var(--color-primary);
+  font-weight: 800;
+}
+
+/* Links de navegación */
+.header__nav {
+  display: flex;
+  gap: var(--spacing-md);
+}
+
+.header__link {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--color-text-light);
+  padding: 8px 4px;
+  position: relative;
+  transition: color var(--transition);
+}
+
+/* Línea azul debajo del link activo */
+.header__link--active,
+.header__link:hover {
+  color: var(--color-primary);
+}
+
+.header__link--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+/* Botón hamburguesa (solo visible en móvil) */
+.header__hamburger {
+  display: none;
+  /* Oculto en escritorio */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* =============================================
+   5. HERO
+   La sección grande de bienvenida con fondo
+   azul claro, texto e ilustración.
+   ============================================= */
+.hero {
+  padding-top: 70px;
+  /* Espacio para el header fijo */
+  background: linear-gradient(135deg, var(--color-primary-light) 0%, var(--color-bg) 100%);
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  min-height: 500px;
+  padding: var(--spacing-xl) 0;
+}
+
+/* — Texto del hero — */
+.hero__text {
+  flex: 1;
+  max-width: 520px;
+}
+
+.hero__title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-text);
+}
+
+.hero__subtitle {
+  font-size: 1.05rem;
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-md);
+  line-height: 1.7;
+}
+
+.hero__note {
+  margin-top: var(--spacing-md);
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  display: flex;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero__note i {
+  background: #0d2137;
+  /* Navy blue as in snippet */
+  color: var(--color-white);
+  width: 32px;
+  /* Un poco más grande para mejor visibilidad */
+  height: 32px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+}
+
+/* — Ilustración del hero (monitor con CSS puro) — */
+.hero__image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero__illustration {
+  position: relative;
+  width: 440px;
+  /* Un poco más ancho para monitor + móvil */
+  height: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Sombra/Plataforma elíptica en la base */
+.hero__illustration::before {
+  content: '';
+  position: absolute;
+  bottom: 0px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 60px;
+  background: rgba(21, 101, 192, 0.08);
+  border-radius: 50%;
+  filter: blur(5px);
+}
+
+/* Monitor e Imagen */
+.hero__img-asset {
+  max-width: 100%;
+  height: auto;
+  z-index: 2;
+  position: relative;
+}
+
+
+
+/* Imagen de contacto */
+.contact__laptop-wrapper {
+  max-width: 100%;
+  padding: 10px;
+}
+
+.contact__img-asset {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  display: block;
+}
+
+
+/* Elementos flotantes eliminados */
+
+/* =============================================
+   6. SERVICIOS
+   Tres tarjetas con icono, título y texto.
+   ============================================= */
+.services {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-white);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  /* 3 columnas iguales */
+  gap: var(--spacing-md);
+}
+
+/* Tarjeta de servicio */
+.service-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg) var(--spacing-md);
+  text-align: center;
+  transition: all var(--transition);
+}
+
+/* Efecto hover: sube y gana sombra */
+.service-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--color-primary);
+}
+
+/* Icono del servicio (círculo con fondo de color) */
+.service-card__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-sm);
+  font-size: 1.5rem;
+}
+
+.service-card__icon--blue {
+  background: #e9f2ff;
+  color: var(--color-primary);
+}
+
+.service-card__icon--teal {
+  background: #ebfcf9;
+  color: #1abc9c;
+}
+
+.service-card__icon--green {
+  background: #fef8e6;
+  color: #05162a;
+}
+
+.service-card__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.service-card__text {
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+}
+
+/* =============================================
+   7. ACCESIBILIDAD (Nosotros)
+   Cuatro tarjetas con checks de colores.
+   ============================================= */
+.accessibility {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-bg-beige);
+}
+
+.accessibility__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  /* 4 columnas iguales */
+  gap: var(--spacing-md);
+}
+
+/* Tarjeta de accesibilidad */
+.access-card {
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+/* Icono check circular */
+.access-card__icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto var(--spacing-sm);
+  font-size: 1.1rem;
+  color: var(--color-white);
+}
+
+.access-card__icon--blue {
+  background: #3498db;
+}
+
+.access-card__icon--green {
+  background: #2ecc71;
+}
+
+.access-card__icon--orange {
+  background: #f1c40f;
+}
+
+.access-card__icon--purple {
+  background: #9b59b6;
+}
+
+.access-card__title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-xs);
+}
+
+.access-card__text {
+  font-size: 0.85rem;
+  color: var(--color-text-light);
+  line-height: 1.5;
+}
+
+/* =============================================
+   8. CONTACTO
+   Formulario a la izquierda, ilustración a la
+   derecha con iconos flotantes.
+   ============================================= */
+.contact {
+  padding: var(--spacing-xl) 0;
+  background: var(--color-white);
+}
+
+.contact__subtitle {
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-lg);
+  font-size: 0.95rem;
+}
+
+.contact__inner {
+  display: flex;
+  gap: var(--spacing-xl);
+  align-items: center;
+}
+
+/* — Formulario — */
+.contact__form {
+  flex: 1;
+  max-width: 420px;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-white);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+}
+
+/* Efecto al enfocar el campo */
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(21, 101, 192, 0.15);
+}
+
+.form-group textarea {
+  resize: vertical;
+  /* Solo se puede estirar verticalmente */
+}
+
+/* — Ilustración de contacto (Ahora con imagen) — */
+.contact__image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 350px;
+}
+
+
+/* Iconos de contacto eliminados */
+
+/* =============================================
+   9. FOOTER
+   Pie de página con logo, copyright y redes sociales.
+   ============================================= */
+.footer {
+  background: var(--color-text);
+  color: var(--color-white);
+  padding: var(--spacing-lg) 0;
+}
+
+.footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+}
+
+.footer__logo {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--color-white);
+}
+
+.footer__tagline {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+.footer__center {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.footer__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.footer__socials {
+  display: flex;
+  gap: 12px;
+}
+
+.footer__socials a {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  font-size: 0.95rem;
+  transition: all var(--transition);
+}
+
+.footer__socials a:hover {
+  background: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.footer__privacy {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+
+.footer__privacy:hover {
+  color: var(--color-white);
+}
+
+/* =============================================
+   10. ANIMACIONES
+   Efectos de movimiento reutilizables.
+   ============================================= */
+
+/* Flotación suave (para iconos) */
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Aparición desde abajo (para secciones al hacer scroll) */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Clase que se aplica via JS cuando la sección es visible */
+.animate-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+/* Antes de ser visible, los elementos están ocultos */
+.animate-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* =============================================
+   11. RESPONSIVE (Móvil y tableta)
+   Adaptamos el diseño a pantallas más pequeñas.
+   ============================================= */
+
+/* — Tableta (hasta 992px) — */
+@media (max-width: 992px) {
+  .hero__inner {
+    flex-direction: column;
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+  }
+
+  .hero__text {
+    max-width: 100%;
+  }
+
+  .hero__title {
+    font-size: 2rem;
+  }
+
+  .hero__note {
+    justify-content: center;
+  }
+
+  .services__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .accessibility__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contact__inner {
+    flex-direction: column;
+  }
+
+  .contact__form {
+    max-width: 100%;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: var(--spacing-md);
+  }
+
+  .footer__right {
+    align-items: center;
+  }
+}
+
+/* — Móvil (hasta 640px) — */
+@media (max-width: 640px) {
+
+  /* Navegación se convierte en menú vertical */
+  .header__hamburger {
+    display: block;
+    /* Mostramos el botón hamburguesa */
+  }
+
+  .header__nav {
+    display: none;
+    /* Oculta por defecto */
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    flex-direction: column;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Cuando el menú está abierto (clase via JS) */
+  .header__nav--open {
+    display: flex;
+  }
+
+  .hero__title {
+    font-size: 1.6rem;
+  }
+
+  .hero__illustration {
+    width: 250px;
+    height: 220px;
+  }
+
+  .illustration__monitor {
+    width: 180px;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+    /* Una sola columna */
+  }
+
+  .accessibility__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section__title {
+    font-size: 1.4rem;
+  }
+
+  .contact__image {
+    min-height: 250px;
+  }
+
+  .laptop__screen {
+    width: 210px;
+    height: 140px;
+  }
+
+  .laptop__base {
+    width: 240px;
+  }
+}

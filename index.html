@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== SEO ===== -->
+  <title>Conecta+ | Servicios digitales accesibles para todos</title>
+  <meta name="description"
+    content="Conecta+ ofrece servicios digitales inclusivos diseñados para personas con diferentes capacidades, garantizando inclusión y facilidad de uso." />
+
+  <!-- ===== Google Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ===== Iconos (Font Awesome CDN) ===== -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- ===== Estilos ===== -->
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+
+<body>
+
+  <!-- =============================================
+       HEADER / NAVEGACIÓN
+       ============================================= -->
+  <header id="header" class="header">
+    <div class="container header__inner">
+      <!-- Logo -->
+      <a href="#" class="header__logo">Conecta<span class="logo-plus">+</span></a>
+
+      <!-- Botón hamburguesa (móvil) -->
+      <button id="menu-toggle" class="header__hamburger" aria-label="Abrir menú">
+        <i class="fas fa-bars"></i>
+      </button>
+
+      <!-- Navegación -->
+      <nav id="nav" class="header__nav">
+        <a href="#inicio" class="header__link header__link--active">Inicio</a>
+        <a href="#servicios" class="header__link">Servicios</a>
+        <a href="#nosotros" class="header__link">Nosotros</a>
+        <a href="#contacto" class="header__link">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =============================================
+       HERO (Sección principal)
+       ============================================= -->
+  <section id="inicio" class="hero">
+    <div class="container hero__inner">
+      <!-- Texto del hero -->
+      <div class="hero__text">
+        <h1 class="hero__title">Servicios digitales<br />accesibles para todos</h1>
+        <p class="hero__subtitle">
+          Diseñado para personas con diferentes capacidades,
+          garantizando inclusión y facilidad de uso.
+        </p>
+        <a href="#servicios" class="btn btn--primary">Explorar servicios</a>
+        <p class="hero__note">
+          <i class="fas fa-universal-access"></i>
+          Colores contrastantes, texto legible y navegación sencilla
+        </p>
+      </div>
+      <!-- Ilustración del hero -->
+      <div class="hero__image">
+        <div class="hero__illustration">
+          <!-- Imagen del hero proporcionada -->
+          <img src="/src/assets/computadoras_hero.png" alt="Servicios digitales en monitor y móvil"
+            class="hero__img-asset" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       SERVICIOS
+       ============================================= -->
+  <section id="servicios" class="services">
+    <div class="container">
+      <h2 class="section__title">Nuestros Servicios</h2>
+      <div class="services__grid">
+        <!-- Tarjeta 1 -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--blue">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 class="service-card__title">Asesoría digital accesible</h3>
+          <p class="service-card__text">Ayuda para usar tecnología sin barreras.</p>
+        </div>
+        <!-- Tarjeta 2 -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--teal">
+            <i class="fas fa-code"></i>
+          </div>
+          <h3 class="service-card__title">Diseño web inclusivo</h3>
+          <p class="service-card__text">Páginas pensadas para todos los usuarios.</p>
+        </div>
+        <!-- Tarjeta 3 -->
+        <div class="service-card">
+          <div class="service-card__icon service-card__icon--green">
+            <i class="fas fa-chalkboard-teacher"></i>
+          </div>
+          <h3 class="service-card__title">Capacitación tecnológica</h3>
+          <p class="service-card__text">Aprende herramientas digitales fácilmente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       ACCESIBILIDAD / NOSOTROS
+       ============================================= -->
+  <section id="nosotros" class="accessibility">
+    <div class="container">
+      <h2 class="section__title">Nuestro compromiso con la accesibilidad</h2>
+      <div class="accessibility__grid">
+        <!-- Pilar 1 -->
+        <div class="access-card">
+          <div class="access-card__icon access-card__icon--blue">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="access-card__title">Perceptible</h3>
+          <p class="access-card__text">Uso de colores contrastantes y texto legible.</p>
+        </div>
+        <!-- Pilar 2 -->
+        <div class="access-card">
+          <div class="access-card__icon access-card__icon--green">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="access-card__title">Operable</h3>
+          <p class="access-card__text">Navegación sencilla y botones claros.</p>
+        </div>
+        <!-- Pilar 3 -->
+        <div class="access-card">
+          <div class="access-card__icon access-card__icon--orange">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="access-card__title">Comprensible</h3>
+          <p class="access-card__text">Lenguaje claro y estructura organizada.</p>
+        </div>
+        <!-- Pilar 4 -->
+        <div class="access-card">
+          <div class="access-card__icon access-card__icon--purple">
+            <i class="fas fa-check"></i>
+          </div>
+          <h3 class="access-card__title">Robusto</h3>
+          <p class="access-card__text">Compatible con dispositivos móviles y navegadores.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       CONTACTO
+       ============================================= -->
+  <section id="contacto" class="contact">
+    <div class="container">
+      <h2 class="section__title section__title--left">Contáctanos</h2>
+      <p class="contact__subtitle">¿Tienes dudas? Escríbenos y con gusto te ayudaremos.</p>
+
+      <div class="contact__inner">
+        <!-- Formulario -->
+        <form id="contact-form" class="contact__form">
+          <div class="form-group">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required />
+          </div>
+          <div class="form-group">
+            <label for="correo">Correo</label>
+            <input type="email" id="correo" placeholder="tu correo@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" rows="4" placeholder="Escribe tu mensaje aquí..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn--green btn--full">Enviar</button>
+        </form>
+
+        <!-- Ilustración de contacto -->
+        <div class="contact__image">
+          <div class="contact__laptop-wrapper">
+            <img src="/src/assets/laptopfoto.png" alt="Laptop Conecta+" class="contact__img-asset" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================
+       FOOTER
+       ============================================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <a href="#" class="footer__logo">Conecta<span class="logo-plus">+</span></a>
+        <p class="footer__tagline">Servicios digitales inclusivos<br />para una comunidad sin barreras.</p>
+      </div>
+      <div class="footer__center">
+        <p>&copy; 2026 Conecta+ · Plataforma inclusiva de servicios digitales.</p>
+      </div>
+      <div class="footer__right">
+        <div class="footer__socials">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+        <a href="#" class="footer__privacy">Aviso de privacidad</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JavaScript ===== -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
